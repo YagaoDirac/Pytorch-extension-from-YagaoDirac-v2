@@ -2796,6 +2796,36 @@ if "test" and __DEBUG_ME__() and True:
 
 
 
+
+def round_to_power_of_2(input:torch.Tensor)->torch.Tensor:
+    _log2 = input.log2()
+    _log2 = (_log2+0.5).floor()
+    result = torch.pow(2., _log2)
+    return result
+if "test" and __DEBUG_ME__() and False:
+    def ____test____round_to_power_of_2():
+        assert _tensor_equal(round_to_power_of_2(torch.tensor([1., 1.4, 1.5, 2.])), [1., 1, 2, 2])
+        assert _tensor_equal(round_to_power_of_2(torch.tensor([1., 1.4, 1.5, 2.])), [1., 1, 2, 2])
+        assert _tensor_equal(round_to_power_of_2(torch.tensor([[10, 16,32]])), [[8., 16, 32]])
+
+        return
+    ____test____round_to_power_of_2()
+    pass
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 if "old rotation neural net related         留着" and False:
 
 
