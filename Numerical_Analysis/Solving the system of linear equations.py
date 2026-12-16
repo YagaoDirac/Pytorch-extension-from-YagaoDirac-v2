@@ -4,7 +4,9 @@ import sys
 sys.path.append(str(Path(__file__).parent.parent))
 from pytorch_yagaodirac_v2.Util import accumulative_mul, _bool_equal___0_as_false, all_False, \
         _tensor_equal, _tensor_shape_check, iota, is_list_int, _float_equal, \
-        get_vector_length, round_to_power_of_2
+        get_vector_length, \
+        round_to_power_of_2, \
+        _either_1_or_neg1
         
 
 from pytorch_yagaodirac_v2.Random import rand_sign, random_standard_vector
@@ -114,7 +116,7 @@ if "test" and __DEBUG_ME__() and True:
 
 
 
-if "Jacobi method iteration to solve Ax = y, x is known." and False:
+if "Jacobi method iteration to solve Ax = y, x is known." and __DEBUG_ME__() and False:
     dim = 2
     iota_of_dim = iota(dim)
     answer_vec = torch.tensor([2., 3.])
@@ -158,7 +160,7 @@ if "Jacobi method iteration to solve Ax = y, x is known." and False:
 
     pass#/test
 
-if "Jacobi method iteration to solve  Ax = y, x is unknown." and False:
+if "Jacobi method iteration to solve  Ax = y, x is unknown." and __DEBUG_ME__() and False:
     dim = 2
     iota_of_dim = iota(dim)
     A_mat = torch.tensor([  [5., 1.], 
@@ -200,7 +202,7 @@ if "Jacobi method iteration to solve  Ax = y, x is unknown." and False:
 
     pass#/test
 
-if "simplified, but not very useful.    出题太保守了" and False:
+if "simplified, but not very useful.    出题太保守了" and __DEBUG_ME__() and False:
     dim = 2
     iota_of_dim = iota(dim)
 
@@ -249,7 +251,7 @@ if "simplified, but not very useful.    出题太保守了" and False:
 
     pass#/test
 
-if "基本的迭代法的收敛性边界，没发现什么规律。看看课再回来尝试一下。" and False:
+if "基本的迭代法的收敛性边界，没发现什么规律。看看课再回来尝试一下。" and __DEBUG_ME__() and False:
     dim = 3
     iota_of_dim = iota(dim)
 
@@ -308,7 +310,7 @@ if "基本的迭代法的收敛性边界，没发现什么规律。看看课再�
 
     pass#/test
 
-if "the condition for convergence is NOT vec_len(row)<=1.. It's something else." and False:
+if "the condition for convergence is NOT vec_len(row)<=1.. It's something else." and __DEBUG_ME__() and False:
     dim = 3
     iota_of_dim = iota(dim)
     y_in_iter = torch.randn(size=[dim])
@@ -355,7 +357,8 @@ tensor([[ 0.0000, -0.3327, -0.6673],
 acc:  tensor([ 29.8369, -32.1384, -31.0837]),  len:  53.752352782808494
 svd: tensor([1.0505, 0.6425, 0.3251]) 
 '''
-if "the condition for convergence is ???????????????????   row.abs().sum<=1.. It's something else." and False:
+if "the condition for convergence is ???????????????????   row.abs().sum<=1.. It's something else." \
+    and __DEBUG_ME__() and False:
     dim = 3
     iota_of_dim = iota(dim)
     y_in_iter = torch.randn(size=[dim])
@@ -396,7 +399,7 @@ if "the condition for convergence is ???????????????????   row.abs().sum<=1.. It
     print(f"svd: {the_svd_obj.S} \n {the_svd_obj.U} \n {the_svd_obj.V}")
     pass#/test
 
-if "test the condition for convergance,      然后就写到上面去了" and False:
+if "test the condition for convergance,      然后就写到上面去了" and __DEBUG_ME__() and False:
     dim = 2
     iota_of_dim = iota(dim)
 
@@ -466,7 +469,7 @@ if "test the condition for convergance,      然后就写到上面去了" and Fa
 
 
 
-if "G-S method to solve Ax = y, x is known.        稍微快一些的那个版本。" and False:
+if "G-S method to solve Ax = y, x is known.        稍微快一些的那个版本。" and __DEBUG_ME__() and False:
     dim = 2
     iota_of_dim = iota(dim)
     answer_vec = torch.tensor([2., 3.])
@@ -512,7 +515,7 @@ if "G-S method to solve Ax = y, x is known.        稍微快一些的那个版�
 
     pass#/test
 
-if "G-S method to solve Ax = y, x is unknown.        稍微快一些的那个版本。" and False:
+if "G-S method to solve Ax = y, x is unknown.        稍微快一些的那个版本。" and __DEBUG_ME__() and False:
     dim = 2
     iota_of_dim = iota(dim)
     A_mat = torch.tensor([  [5., 1.], 
@@ -556,7 +559,8 @@ if "G-S method to solve Ax = y, x is unknown.        稍微快一些的那个版
     pass#/test
 
 '''although it's math ly faster, but I don't believe it's faster on computers.'''
-if "G-S and Jacobi to solve the same thing.       G-S is really faster than the Jacobi ver. but not always." and False:
+if "G-S and Jacobi to solve the same thing.       G-S is really faster than the Jacobi ver. but not always." \
+    and __DEBUG_ME__() and False:
     dim = 11
     iota_of_dim = iota(dim)
 
@@ -643,8 +647,8 @@ print(new_eigen)
 
 
 
-
-if "maybe my method." and False:
+'''发现一个问题，好像不用做adaptive，直接找抛物线的顶点就完事了。所以这3个测试姑且算备份。'''
+if "maybe my method." and __DEBUG_ME__() and False:
     dim = 2
     iota_of_dim = iota(dim)
     answer_vec___d = torch.tensor([2., 3.])
@@ -689,7 +693,6 @@ if "maybe my method." and False:
 
 
     #  this part is the real power of my method.
-    '''a[i]^2 sum, plus f^2'''
     _temp__ercixiang___d = (A_mat_adapted___d_d*A_mat_adapted___d_d).sum(dim = 1)
     assert _tensor_equal(A_mat_adapted___d_d, [   [1.25,  0.25], 
                                             [0.5,   1.5]])
@@ -754,7 +757,7 @@ if "maybe my method." and False:
 
     pass#/test
 
-if "my method.      simplified." and False:
+if "my method.      simplified." and __DEBUG_ME__() and False:
     dim = 2
     iota_of_dim = iota(dim)
     A_mat___d_d = torch.tensor([[5., 1.], 
@@ -784,7 +787,6 @@ if "my method.      simplified." and False:
 
 
     #  this part is the real power of my method.
-    '''a[i]^2 sum, plus f^2'''
     _temp__ercixiang___d = (A_mat_adapted___d_d*A_mat_adapted___d_d).sum(dim = 1)
     _temp__yicixiang___d = A_mat_adapted___d_d[iota_of_dim, iota_of_dim]
     inverse_of_a___d = -1. *_temp__yicixiang___d/_temp__ercixiang___d
@@ -817,7 +819,7 @@ if "my method.      simplified." and False:
 
     pass#/test
 
-if "my method.      simplified." and True:
+if "my method.      simplified." and __DEBUG_ME__() and False:
     dim = 4
     iota_of_dim = iota(dim)
     A_mat___d_d = torch.randn(size=[dim, dim])
@@ -846,7 +848,6 @@ if "my method.      simplified." and True:
 
 
     #  this part is the real power of my method.
-    '''a[i]^2 sum, plus f^2'''
     _temp__ercixiang___d = (A_mat_adapted___d_d*A_mat_adapted___d_d).sum(dim = 1)
     _temp__yicixiang___d = A_mat_adapted___d_d[iota_of_dim, iota_of_dim]
     inverse_of_a___d = -1. *_temp__yicixiang___d/_temp__ercixiang___d
@@ -883,7 +884,7 @@ if "my method.      simplified." and True:
     pass#/test
 
 
-1w 
+
 '''I don't want to test this method anymore.
 My method is basically, let's say the first equation in the system
 a11x1 + a12x2 + a13x3 + ... == y1
@@ -913,8 +914,12 @@ Notice, this b and c are only for the first equation.
 In this note, they are for the a1i row.
 '''
 
-1w后续。现在这个方法可能牺牲了一部分的优化速率，后面用迭代动力学给优化一下。
-但是其实也没什么必要了，毕竟高斯消元法解决一切问题。如果计算量超过了高斯消元，这些巧解也就没有什么用了。
+# 1w后续。现在这个方法可能牺牲了一部分的优化速率，后面用迭代动力学给优化一下。
+# 但是其实也没什么必要了，毕竟高斯消元法解决一切问题。如果计算量超过了高斯消元，这些巧解也就没有什么用了。
+
+
+# 1w 突然发现好像根本一个自适应都不需要，直接找抛物线的顶点，直接就可以迭代了。
+# 虽然可能排序还是需要的。加上排序过程中可能会有一些行变换。
 
 
 
@@ -923,6 +928,456 @@ In this note, they are for the a1i row.
 
 
 
+
+
+
+'''all these adaptive tricks are not needed....'''
+if "maybe my method." and __DEBUG_ME__() and False:
+    dim = 2
+    iota_of_dim = iota(dim)
+    answer_vec___d = torch.tensor([2., 3.])
+    A_mat___d_d = torch.tensor([[5., 1.], 
+                                [4., 12.]])
+    #  没写重新排序。。 符号有可能也可以自适应  可能多数情况也不一定非要排序。
+    y_vec___d = A_mat___d_d@answer_vec___d
+    assert _tensor_shape_check(y_vec___d, dim)
+    assert _tensor_equal(y_vec___d, [13., 44.])
+
+    #  this part is the real power of my method.
+    _temp__ercixiang___d = (A_mat___d_d*A_mat___d_d).sum(dim = 1)
+    assert _tensor_equal(A_mat___d_d, [ [5., 1.], 
+                                        [4., 12.]])
+    assert _tensor_equal(_temp__ercixiang___d, [26., 160.])
+    assert _tensor_shape_check(_temp__ercixiang___d, dim)
+    _temp__yicixiang___d = A_mat___d_d[iota_of_dim, iota_of_dim]
+    assert _tensor_equal(_temp__yicixiang___d, [5., 12.])
+    assert _tensor_shape_check(_temp__yicixiang___d, dim)
+    inverse_of_a___d = -1. *_temp__yicixiang___d/_temp__ercixiang___d
+    assert _tensor_equal(inverse_of_a___d, [-5/26, -12/160])
+    assert _tensor_equal(inverse_of_a___d, [-0.1923, -0.075])
+    assert _tensor_shape_check(inverse_of_a___d, dim)
+    the_a___d = -1. *_temp__ercixiang___d/_temp__yicixiang___d
+    assert _tensor_equal(the_a___d, [-26/5, -160/12])
+    assert _tensor_equal(the_a___d, [-5.2,  -13.3333])
+    assert _tensor_equal(inverse_of_a___d*the_a___d, torch.ones(size=[dim]))
+    del _temp__ercixiang___d, _temp__yicixiang___d
+
+
+    mat_for_iter___d_d = A_mat___d_d.detach().clone()
+    assert _tensor_equal(A_mat___d_d, [ [5., 1.], 
+                                        [4., 12.]])
+    assert _tensor_equal(mat_for_iter___d_d, [  [5., 1.], 
+                                                [4., 12.]])
+    mat_for_iter___d_d[iota_of_dim, iota_of_dim] += the_a___d
+    assert _tensor_equal(mat_for_iter___d_d, [  [5.-5.2,    1.,], 
+                                                [4.,        12.-13.3333]])
+    assert _tensor_equal(mat_for_iter___d_d, [  [-0.2,  1.,], 
+                                                [4.,    -1.3333]])
+    inverse_of_a___d_EXPANDd = inverse_of_a___d.reshape(shape=[dim, 1]).expand(size=[dim, dim])
+    assert _tensor_equal(inverse_of_a___d_EXPANDd, [[-0.1923, -0.1923,], 
+                                                    [-0.075,  -0.075]])
+    mat_for_iter___d_d *= inverse_of_a___d_EXPANDd
+    assert _tensor_equal(mat_for_iter___d_d, [  [-0.2*-0.1923,  1.*-0.1923,], 
+                                                [4.*-0.075,    -1.3333*-0.075]])
+    assert _tensor_equal(mat_for_iter___d_d, [  [0.0385,   -0.1923], 
+                                                [-0.3,      0.1]])# 和最早的一堆adaptive的方法结果一致。。
+    
+    y_over_a___d = y_vec___d * inverse_of_a___d
+    assert _tensor_equal(y_vec___d, [13., 44.])
+    assert _tensor_equal(inverse_of_a___d,  [-0.1923, -0.075])
+    assert _tensor_equal(y_over_a___d, [13.*-0.1923, 44*-0.075])    
+    assert _tensor_equal(y_over_a___d, [-2.5,       -3.3])    
+    assert _tensor_equal(y_over_a___d, [-0.3125*8,  -0.4125*8])#和不adaptive的一致    
+    del the_a___d, inverse_of_a___d, inverse_of_a___d_EXPANDd
+
+
+    x_vec = torch.zeros(size=[dim])
+    print(x_vec)
+    for _ii in range(15):
+        x_vec= mat_for_iter___d_d@x_vec - y_over_a___d
+        
+        x_side_error = calc_abs_error(x_vec, base=answer_vec___d)
+        y_side_error = calc_abs_error(A_mat___d_d@x_vec, base=y_vec___d)
+        print(x_vec, x_side_error, y_side_error)
+        pass
+    assert _tensor_equal(x_vec, answer_vec___d)
+
+    pass#/test
+
+if "maybe my method.    answer unknown" and __DEBUG_ME__() and False:
+    dim = 2
+    iota_of_dim = iota(dim)
+    A_mat___d_d = torch.tensor([[5., 1.], 
+                                [4., 12.]])
+    #  没写重新排序。。 符号有可能也可以自适应  可能多数情况也不一定非要排序。
+    y_vec___d = torch.tensor([13., 44.])
+    assert _tensor_shape_check(y_vec___d, dim)
+
+    #  this part is the real power of my method.
+    _temp__ercixiang___d = (A_mat___d_d*A_mat___d_d).sum(dim = 1)
+    assert _tensor_equal(A_mat___d_d, [ [5., 1.], 
+                                        [4., 12.]])
+    assert _tensor_equal(_temp__ercixiang___d, [26., 160.])
+    assert _tensor_shape_check(_temp__ercixiang___d, dim)
+    _temp__yicixiang___d = A_mat___d_d[iota_of_dim, iota_of_dim]
+    assert _tensor_equal(_temp__yicixiang___d, [5., 12.])
+    assert _tensor_shape_check(_temp__yicixiang___d, dim)
+    inverse_of_a___d = -1. *_temp__yicixiang___d/_temp__ercixiang___d
+    assert _tensor_equal(inverse_of_a___d, [-5/26, -12/160])
+    assert _tensor_equal(inverse_of_a___d, [-0.1923, -0.075])
+    assert _tensor_shape_check(inverse_of_a___d, dim)
+    the_a___d = -1. *_temp__ercixiang___d/_temp__yicixiang___d
+    assert _tensor_equal(the_a___d, [-26/5, -160/12])
+    assert _tensor_equal(the_a___d, [-5.2,  -13.3333])
+    assert _tensor_equal(inverse_of_a___d*the_a___d, torch.ones(size=[dim]))
+    del _temp__ercixiang___d, _temp__yicixiang___d
+
+
+    mat_for_iter___d_d = A_mat___d_d.detach().clone()
+    assert _tensor_equal(A_mat___d_d, [ [5., 1.], 
+                                        [4., 12.]])
+    assert _tensor_equal(mat_for_iter___d_d, [  [5., 1.], 
+                                                [4., 12.]])
+    mat_for_iter___d_d[iota_of_dim, iota_of_dim] += the_a___d
+    assert _tensor_equal(mat_for_iter___d_d, [  [5.-5.2,    1.,], 
+                                                [4.,        12.-13.3333]])
+    assert _tensor_equal(mat_for_iter___d_d, [  [-0.2,  1.,], 
+                                                [4.,    -1.3333]])
+    inverse_of_a___d_EXPANDd = inverse_of_a___d.reshape(shape=[dim, 1]).expand(size=[dim, dim])
+    assert _tensor_equal(inverse_of_a___d_EXPANDd, [[-0.1923, -0.1923,], 
+                                                    [-0.075,  -0.075]])
+    mat_for_iter___d_d *= inverse_of_a___d_EXPANDd
+    assert _tensor_equal(mat_for_iter___d_d, [  [-0.2*-0.1923,  1.*-0.1923,], 
+                                                [4.*-0.075,    -1.3333*-0.075]])
+    assert _tensor_equal(mat_for_iter___d_d, [  [0.0385,   -0.1923], 
+                                                [-0.3,      0.1]])# 和最早的一堆adaptive的方法结果一致。。
+    
+    y_over_a___d = y_vec___d * inverse_of_a___d
+    assert _tensor_equal(y_vec___d, [13., 44.])
+    assert _tensor_equal(inverse_of_a___d,  [-0.1923, -0.075])
+    assert _tensor_equal(y_over_a___d, [13.*-0.1923, 44*-0.075])    
+    assert _tensor_equal(y_over_a___d, [-2.5,       -3.3])    
+    assert _tensor_equal(y_over_a___d, [-0.3125*8,  -0.4125*8])#和不adaptive的一致    
+    del the_a___d, inverse_of_a___d, inverse_of_a___d_EXPANDd
+
+
+    x_vec = torch.zeros(size=[dim])
+    print(x_vec)
+    for _ii in range(15):
+        x_vec= mat_for_iter___d_d@x_vec - y_over_a___d
+        
+        _error = calc_abs_error(A_mat___d_d@x_vec, base=y_vec___d)
+        print(x_vec, _error)
+        pass
+    _error = calc_abs_error(A_mat___d_d@x_vec, base=y_vec___d)
+    assert _error.max().lt(0.0001)
+
+    pass#/test
+
+if "maybe my method.   random test" and __DEBUG_ME__() and False:
+    dim = 4
+    iota_of_dim = iota(dim)
+    A_mat___d_d = torch.randn(size=[dim, dim])
+    #  没写重新排序。。 符号有可能也可以自适应  可能多数情况也不一定非要排序。
+    y_vec___d = torch.randn(size=[dim])
+    assert _tensor_shape_check(y_vec___d, dim)
+
+    #  this part is the real power of my method.
+    _temp__ercixiang___d = (A_mat___d_d*A_mat___d_d).sum(dim = 1)
+    _temp__yicixiang___d = A_mat___d_d[iota_of_dim, iota_of_dim]
+    inverse_of_a___d = -1. *_temp__yicixiang___d/_temp__ercixiang___d
+    the_a___d = -1. *_temp__ercixiang___d/_temp__yicixiang___d
+    del _temp__ercixiang___d, _temp__yicixiang___d
+
+
+    mat_for_iter___d_d = A_mat___d_d.detach().clone()
+    mat_for_iter___d_d[iota_of_dim, iota_of_dim] += the_a___d
+    inverse_of_a___d_EXPANDd = inverse_of_a___d.reshape(shape=[dim, 1]).expand(size=[dim, dim])
+    mat_for_iter___d_d *= inverse_of_a___d_EXPANDd
+    
+    y_over_a___d = y_vec___d * inverse_of_a___d
+    del the_a___d, inverse_of_a___d, inverse_of_a___d_EXPANDd
+
+
+    x_vec = torch.zeros(size=[dim])
+    for ii in range(115):
+        x_vec= mat_for_iter___d_d@x_vec - y_over_a___d
+
+        if ii < 5 or ii % 16 == 1: 
+            _error = calc_abs_error(A_mat___d_d@x_vec, base=y_vec___d)
+            print(x_vec, _error)
+            pass
+        pass
+    _error = calc_abs_error(A_mat___d_d@x_vec, base=y_vec___d)
+    print(A_mat___d_d)
+    print(mat_for_iter___d_d)
+    print(_error)
+    assert _error.max().lt(0.0001)
+
+    pass#/test
+
+
+
+
+
+
+
+
+
+
+'''太麻烦了，想到了再说吧。'''
+'''矩阵优势化'''
+if "prototype" and __DEBUG_ME__() and False:
+    dim = 4
+    iota_of_dim = iota(dim)
+    mat_input___d_d = torch.tensor([
+        [0.,   1.,   10.,   2.],
+        [0.,   10.,  1.,   2.],
+        [0.,   10.,  1.,   3.],
+        [10.,  1.,   2.,   0.],])
+    vec_input___d = torch.tensor([1., 2,3,4])
+    flag_still_needs_something = torch.ones(size=[dim]).to(torch.bool)
+    assert flag_still_needs_something.all()
+    index_still_needs_something = iota_of_dim[flag_still_needs_something]
+    assert _tensor_equal(index_still_needs_something, [])
+    
+    the_arg_max = mat_input___d_d.argmax(dim=1)
+    assert False, "1w 太麻烦了，想到了再说吧。"
+    pass
+
+
+
+
+
+
+
+
+if "prototype          adapt the sign of diagonal elements" and __DEBUG_ME__() and False:
+    def ____prototype____adapt_the_sign_of_diagonal_elements():
+        if "manual value test" and False:
+            dim = 3
+            iota_of_dim = iota(dim)
+            #mat___d_d = torch.randn(size=[dim, dim])
+            mat___d_d = torch.tensor([
+                [1.,  2.,  3.],
+                [1., -2.,  3.],
+                [1.,  2., -3.],
+                ])
+            y_vec___d = torch.tensor([1.,  2.,  3.])
+
+            flag__diag_sign___d = mat___d_d[iota_of_dim, iota_of_dim].gt(0.)
+            assert _bool_equal___0_as_false(flag__diag_sign___d, [1, 0,0])
+            flag__diag_sign___d_EXPANDd = flag__diag_sign___d.reshape(shape=[dim, 1]).expand(size=[dim, dim])
+            assert _bool_equal___0_as_false(flag__diag_sign___d_EXPANDd, [  [1,1,1],
+                                                                            [0,0,0],
+                                                                            [0,0,0],])
+            mul_this_to_correct_sign___d_d = flag__diag_sign___d_EXPANDd.to(torch.float32)*2.-1.
+            assert _either_1_or_neg1(mul_this_to_correct_sign___d_d)# debug only
+            result_mat___d_d = mat___d_d*mul_this_to_correct_sign___d_d
+            assert _tensor_equal(result_mat___d_d, [   [ 1.,  2.,  3.],
+                                                [-1.,  2., -3.],
+                                                [-1., -2.,  3.],])
+
+            mul_this_to_correct_sign___d = flag__diag_sign___d.to(torch.float32)*2.-1.
+            assert _either_1_or_neg1(mul_this_to_correct_sign___d)# debug only
+            result_y_vec___d = y_vec___d*mul_this_to_correct_sign___d
+            assert _tensor_equal(result_y_vec___d, [1., -2., -3.])
+            #  assert
+            assert result_mat___d_d[iota_of_dim, iota_of_dim].ge(0.).all()
+            assert (       mat___d_d[iota_of_dim, iota_of_dim]*       y_vec___d).eq( \
+                    result_mat___d_d[iota_of_dim, iota_of_dim]*result_y_vec___d).all()
+            assert (       mat___d_d[:, 0]*       y_vec___d).eq( \
+                    result_mat___d_d[:, 0]*result_y_vec___d).all()
+            assert (       mat___d_d[:, 1]*       y_vec___d).eq( \
+                    result_mat___d_d[:, 1]*result_y_vec___d).all()
+            pass#/test
+
+        if "random test" and False:
+            for dim in [2, 3, 5, 11]:
+                iota_of_dim = iota(dim)
+                for _ii in range(22):
+                    mat___d_d = torch.randn(size=[dim, dim])
+                    y_vec___d = torch.randn(size=[dim])
+
+                    flag__diag_sign___d = mat___d_d[iota_of_dim, iota_of_dim].gt(0.)
+                    flag__diag_sign___d_EXPANDd = flag__diag_sign___d.reshape(shape=[dim, 1]).expand(size=[dim, dim])
+                    mul_this_to_correct_sign___d_d = flag__diag_sign___d_EXPANDd.to(torch.float32)*2.-1.
+                    assert _either_1_or_neg1(mul_this_to_correct_sign___d_d)# debug only
+                    result_mat___d_d = mat___d_d*mul_this_to_correct_sign___d_d
+
+                    mul_this_to_correct_sign___d = flag__diag_sign___d.to(torch.float32)*2.-1.
+                    assert _either_1_or_neg1(mul_this_to_correct_sign___d)# debug only
+                    result_y_vec___d = y_vec___d*mul_this_to_correct_sign___d
+                    #  assert
+                    assert result_mat___d_d[iota_of_dim, iota_of_dim].ge(0.).all()
+                    assert (       mat___d_d[iota_of_dim, iota_of_dim]*       y_vec___d).eq( \
+                            result_mat___d_d[iota_of_dim, iota_of_dim]*result_y_vec___d).all()
+                    assert (       mat___d_d[:, 0]*       y_vec___d).eq( \
+                            result_mat___d_d[:, 0]*result_y_vec___d).all()
+                    assert (       mat___d_d[:, 1]*       y_vec___d).eq( \
+                            result_mat___d_d[:, 1]*result_y_vec___d).all()
+                    pass#for _ii
+                pass#for dim
+            pass#/test
+
+        if "simplified" and False and False:
+            mat___d_d = torch.randn(size=[dim, dim])
+            y_vec___d = torch.randn(size=[dim])
+            # safety on shape.
+            iota_of_dim = iota(y_vec___d.shape[0])
+
+            flag__diag_sign___d = mat___d_d[iota_of_dim, iota_of_dim].gt(0.)
+            flag__diag_sign___d_EXPANDd = flag__diag_sign___d.reshape(shape=[dim, 1]).expand(size=[dim, dim])
+            mul_this_to_correct_sign___d_d = flag__diag_sign___d_EXPANDd.to(torch.float32)*2.-1.
+            assert _either_1_or_neg1(mul_this_to_correct_sign___d_d)# debug only
+            result_mat___d_d = mat___d_d*mul_this_to_correct_sign___d_d
+
+            mul_this_to_correct_sign___d = flag__diag_sign___d.to(torch.float32)*2.-1.
+            assert _either_1_or_neg1(mul_this_to_correct_sign___d)# debug only
+            result_y_vec___d = y_vec___d*mul_this_to_correct_sign___d
+            #return result_mat___d_d, result_y_vec___d
+            pass#/test
+
+    ____prototype____adapt_the_sign_of_diagonal_elements()
+    pass
+
+def adapt_the_sign_of_diagonal_elements(mat___d_d:torch.Tensor, y_vec___d:torch.Tensor) \
+            -> tuple[torch.Tensor, torch.Tensor]:
+    '''return result_mat___d_d, result_y_vec___d'''
+    # safety on shape.
+    assert mat___d_d.shape.__len__() == 2
+    assert y_vec___d.shape.__len__() == 1
+    assert mat___d_d.shape[0] == mat___d_d.shape[1]
+    assert mat___d_d.shape[0] == y_vec___d.shape[0]
+
+    dim = y_vec___d.shape[0]
+    iota_of_dim = iota(dim)
+
+    flag__diag_sign___d = mat___d_d[iota_of_dim, iota_of_dim].gt(0.)
+    flag__diag_sign___d_EXPANDd = flag__diag_sign___d.reshape(shape=[dim, 1]).expand(size=[dim, dim])
+    mul_this_to_correct_sign___d_d = flag__diag_sign___d_EXPANDd.to(torch.float32)*2.-1.
+    assert _either_1_or_neg1(mul_this_to_correct_sign___d_d)# debug only
+    result_mat___d_d = mat___d_d*mul_this_to_correct_sign___d_d
+
+    mul_this_to_correct_sign___d = flag__diag_sign___d.to(torch.float32)*2.-1.
+    assert _either_1_or_neg1(mul_this_to_correct_sign___d)# debug only
+    result_y_vec___d = y_vec___d*mul_this_to_correct_sign___d
+
+    return result_mat___d_d, result_y_vec___d
+if "func ver test" and __DEBUG_ME__() and False:
+    def ____test____adapt_the_sign_of_diagonal_elements():
+        if "equivalance" and True:
+            for dim in [2, 3, 5, 11]:
+                iota_of_dim = iota(dim)
+                for _ii in range(22):
+                    mat___d_d = torch.randn(size=[dim, dim])
+                    y_vec___d = torch.randn(size=[dim])
+
+                    flag__diag_sign___d = mat___d_d[iota_of_dim, iota_of_dim].gt(0.)
+                    flag__diag_sign___d_EXPANDd = flag__diag_sign___d.reshape(shape=[dim, 1]).expand(size=[dim, dim])
+                    mul_this_to_correct_sign___d_d = flag__diag_sign___d_EXPANDd.to(torch.float32)*2.-1.
+                    assert _either_1_or_neg1(mul_this_to_correct_sign___d_d)# debug only
+                    result_mat___d_d = mat___d_d*mul_this_to_correct_sign___d_d
+
+                    mul_this_to_correct_sign___d = flag__diag_sign___d.to(torch.float32)*2.-1.
+                    assert _either_1_or_neg1(mul_this_to_correct_sign___d)# debug only
+                    result_y_vec___d = y_vec___d*mul_this_to_correct_sign___d
+                    #  assert
+                    assert result_mat___d_d[iota_of_dim, iota_of_dim].ge(0.).all()
+                    assert (       mat___d_d[iota_of_dim, iota_of_dim]*       y_vec___d).eq( \
+                            result_mat___d_d[iota_of_dim, iota_of_dim]*result_y_vec___d).all()
+                    assert (       mat___d_d[:, 0]*       y_vec___d).eq( \
+                            result_mat___d_d[:, 0]*result_y_vec___d).all()
+                    assert (       mat___d_d[:, 1]*       y_vec___d).eq( \
+                            result_mat___d_d[:, 1]*result_y_vec___d).all()
+
+                    #  func ver
+                    #  func ver
+                    func_ver__result_mat___d_d, func_ver__result_y_vec___d = \
+                            adapt_the_sign_of_diagonal_elements(mat___d_d=mat___d_d, y_vec___d=y_vec___d)
+                    assert _tensor_equal(result_mat___d_d, func_ver__result_mat___d_d)
+                    assert _tensor_equal(result_y_vec___d, func_ver__result_y_vec___d)
+                    pass#for _ii
+                pass#for dim
+            pass#/test
+        return
+    ____test____adapt_the_sign_of_diagonal_elements()
+    pass
+
+
+
+
+
+    
+    
+
+
+
+
+
+    # mat___d_d[iota_of_dim, iota_of_dim] *= 0.1
+
+
+    # ercifang = mat___d_d@mat___d_d
+    # sancifang = ercifang@mat___d_d
+    # sicifang = ercifang@ercifang
+
+
+
+
+
+'''应该是没有这个说法的。
+一个主对角元是0，或者非常接近0的方阵，的2次方，4次方，都是主对角元占优的方阵'''
+if "emmm???" and __DEBUG_ME__() and True:
+    dim = 3
+    iota_of_dim = iota(dim)
+    mat___d_d = torch.randn(size=[dim, dim])
+    dummy_y_vec = torch.randn(size=[dim])
+    mat___d_d, _ = adapt_the_sign_of_diagonal_elements(mat___d_d, dummy_y_vec)
+    del dummy_y_vec
+    mat___d_d[iota_of_dim, iota_of_dim] *= 0.1  #  非常的不优势。  这一句加不加都一样.
+
+    aa2 = mat___d_d@mat___d_d
+    aa3 = aa2@mat___d_d
+    aa4 = aa3@mat___d_d
+
+    aa8 = aa4@aa4
+    aa16 = aa8@aa8
+    print(aa2)
+    print(aa3)
+    print(aa4)
+    print()
+    print(aa8)
+    print(aa16)
+    pass
+
+
+
+
+
+
+
+1w
+最后一个可能有点说法的就是，动力学。
+现在的初步思路是，x1-x0是一个向量，x2-x1也是向量。
+他们的比值和x0-x, x1-x的比值一样，因为相似三角形。
+这个比值越悬殊，越好。
+
+再说吧。不想深入了。
+
+
+
+或者写一个2d的情况可视化一下。看看在移项的时候，改变移的值，和拿两个结果来线性插值，到底是不是相同的结果。
+
+
+
+
+甚至是不是可以用神经网络求一个近似的A逆(inverse)，记为G
+GAx == Gy
+左边GA合并，右边合并，最后形式和Ax == y是一样的。
+这个GA合并之后大概就是对角比较优的了。
+
+其实对角占优的几何意义很可能就是没有太多的旋转，主要是缩放，也就是迭代过程在高维空间里面基本是跑直线。
 
 
 
